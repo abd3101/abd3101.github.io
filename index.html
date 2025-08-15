@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdullah's Portfolio</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #0a2463;
+            --secondary-color: #3e92cc;
+            --accent-color: #d4af37;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --microsoft-blue: #0078d4;
+            --microsoft-green: #107c10;
+            --microsoft-yellow: #ffb900;
+            --microsoft-red: #e81123;
+            --microsoft-purple: #7b2cbf;
+            --microsoft-orange: #ff8c00;
+            --microsoft-teal: #008272;
+            --powerbi-color: #f2c811;
+            --highlight-color: #ff6b6b;
+            --success-color: #51cf66;
+            --info-color: #339af0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark-color);
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+            line-height: 1.6;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path fill="%230a2463" d="M16 4 L16 16 L4 16 L4 18 L16 18 L16 30 L18 30 L18 18 L30 18 L30 16 L18 16 L18 4 Z"/></svg>'), auto;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Custom cursor for links and buttons */
+        a, button, .btn, .nav-link, .social-link, .contact-item a {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><g fill="%23d4af37"><path d="M16 4 L16 16 L4 16 L4 18 L16 18 L16 30 L18 30 L18 18 L30 18 L30 16 L18 16 L18 4 Z" opacity="0.8"/><animateTransform attributeName="transform" type="rotate" from="0 16 16" to="360 16 16" dur="1s" repeatCount="indefinite"/></g></svg>'), auto;
+        }
+        
+        /* Background Pattern */
+        .bg-pattern {
+            background-color: #f8f9fa;
+            background-image: 
+                radial-gradient(var(--primary-color) 1px, transparent 1px),
+                radial-gradient(var(--primary-color) 1px, #f8f9fa 1px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            opacity: 0.05;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            color: var(--primary-color) !important;
+            font-size: 1.8rem;
+            letter-spacing: -1px;
+        }
+        
+        .nav-link {
+            color: var(--secondary-color) !important;
+            font-weight: 600;
+            margin: 0 10px;
+            position: relative;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 150px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect x="0" y="0" width="100" height="100" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></svg>');
+            background-size: 100px 100px;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+            letter-spacing: -1px;
+        }
+        
+        .hero .tagline {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.2s;
+            animation-fill-mode: both;
+        }
+        
+        .hero-buttons .btn {
+            margin: 0 10px 10px 0;
+            animation: fadeInUp 1s ease 0.4s;
+            animation-fill-mode: both;
+            padding: 12px 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .hero-buttons .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .microsoft-icons {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            animation: fadeInUp 1s ease 0.6s;
+            animation-fill-mode: both;
+            flex-wrap: wrap;
+        }
+        
+        .microsoft-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 15px 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .microsoft-icon:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+        
+        .excel-icon {
+            background-color: var(--microsoft-green);
+        }
+        
+        .word-icon {
+            background-color: var(--microsoft-blue);
+        }
+        
+        .powerpoint-icon {
+            background-color: var(--microsoft-red);
+        }
+        
+        .powerbi-icon {
+            background-color: var(--powerbi-color);
+        }
+
+        /* Profile Frame Styles */
+        .profile-frame {
+            position: relative;
+            display: inline-block;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .profile-img {
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 1;
+            position: relative;
+        }
+
+        .frame-border {
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
+            border: 3px solid var(--accent-color);
+            border-radius: 25px;
+            z-index: 0;
+            transition: all 0.3s ease;
+        }
+
+        .profile-frame:hover .profile-img {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .profile-frame:hover .frame-border {
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            border-color: var(--highlight-color);
+        }
+
+        /* Responsive adjustments for profile frame */
+        @media (max-width: 768px) {
+            .profile-frame {
+                max-width: 250px;
+            }
+            
+            .frame-border {
+                top: -10px;
+                left: -10px;
+                right: -10px;
+                bottom: -10px;
+            }
+            
+            .profile-frame:hover .frame-border {
+                top: -15px;
+                left: -15px;
+                right: -15px;
+                bottom: -15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .profile-frame {
+                max-width: 200px;
+            }
+            
+            .frame-border {
+                top: -8px;
+                left: -8px;
+                right: -8px;
+                bottom: -8px;
+                border-radius: 20px;
+            }
+            
+            .profile-frame:hover .frame-border {
+                top: -12px;
+                left: -12px;
+                right: -12px;
+                bottom: -12px;
+            }
+        }
+        
+        /* Section Styling */
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 60px;
+            position: relative;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 80px;
+            height: 5px;
+            background-color: var(--accent-color);
+        }
+        
+        /* About Section */
+        .about-card {
+            background: linear-gradient(135deg, white 0%, #f8f9fa 100%);
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            padding: 50px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--accent-color);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        .about-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .highlight-text {
+            background: linear-gradient(120deg, var(--accent-color) 0%, var(--highlight-color) 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+        
+        .about-headline {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+            line-height: 1.4;
+        }
+        
+        .about-headline span {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .about-headline span::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background-color: rgba(212, 175, 55, 0.3);
+            z-index: -1;
+            border-radius: 4px;
+        }
+        
+        /* CV Download Button */
+        .cv-download-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(10, 36, 99, 0.3);
+        }
+        
+        .cv-download-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(135deg, var(--accent-color), var(--highlight-color));
+            z-index: -1;
+            transition: all 0.3s ease;
+        }
+        
+        .cv-download-btn:hover {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(10, 36, 99, 0.4);
+        }
+        
+        .cv-download-btn:hover:before {
+            width: 100%;
+        }
+        
+        .cv-download-btn i {
+            margin-left: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .cv-download-btn:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+        }
+        
+        .timeline-content {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 45%;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-color), var(--highlight-color));
+            transform: translateX(-50%);
+            border: 5px solid white;
+            box-shadow: 0 0 0 3px var(--primary-color);
+            z-index: 1;
+        }
+        
+        .timeline-date {
+            position: absolute;
+            top: 30px;
+            width: 45%;
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-date {
+            left: 0;
+            text-align: right;
+            padding-right: 20px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-date {
+            right: 0;
+            text-align: left;
+            padding-left: 20px;
+        }
+        
+        /* Experience Cards */
+        .experience-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--secondary-color);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .experience-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .experience-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .experience-company {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+        
+        .experience-date {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .experience-achievements {
+            margin-top: 20px;
+            flex-grow: 1;
+        }
+        
+        .achievement-item {
+            display: flex;
+            margin-bottom: 15px;
+            align-items: flex-start;
+        }
+        
+        .achievement-item i {
+            color: var(--accent-color);
+            margin-right: 15px;
+            margin-top: 5px;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .achievement-text {
+            flex: 1;
+        }
+        
+        .achievement-highlight {
+            font-weight: 700;
+            color: var(--highlight-color);
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        /* Skills Section */
+        .skills-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+        }
+        
+        .skill-item {
+            margin-bottom: 30px;
+        }
+        
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .skill-name {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+        
+        .skill-percentage {
+            font-weight: 700;
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+        }
+        
+        .skill-bar {
+            height: 12px;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+            width: 0;
+            transition: width 1.5s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .skill-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .skill-icon:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+        
+        /* Achievements Section */
+        .achievement-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            text-align: center;
+            height: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-color), var(--highlight-color));
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .achievement-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 40px;
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .achievement-card:hover .achievement-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .achievement-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .achievement-description {
+            color: #6c757d;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+        
+        .achievement-highlight {
+            font-weight: 700;
+            color: var(--accent-color);
+            font-size: 1.1rem;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 30px;
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+        
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect x="0" y="0" width="100" height="100" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></svg>');
+            background-size: 100px 100px;
+        }
+        
+        .contact-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-info {
+            margin-bottom: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .contact-item i {
+            font-size: 24px;
+            margin-right: 15px;
+            color: var(--accent-color);
+        }
+        
+        /* Form Styling */
+        .form-control {
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 12px 15px;
+            font-weight: 600;
+        }
+        
+        .form-control:focus {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25);
+            color: white;
+        }
+        
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-color), var(--highlight-color));
+            border: none;
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 12px 30px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes textGlow {
+            0% {
+                text-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(212, 175, 55, 0.8);
+            }
+            100% {
+                text-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
+            }
+        }
+        
+        .glow-text {
+            animation: textGlow 2s infinite;
+        }
+        
+        /* Text Animations */
+        .text-animate {
+            display: inline-block;
+            opacity: 0;
+            animation: fadeInUp 0.8s forwards;
+        }
+        
+        .text-animate-delay-1 {
+            animation-delay: 0.1s;
+        }
+        
+        .text-animate-delay-2 {
+            animation-delay: 0.2s;
+        }
+        
+        .text-animate-delay-3 {
+            animation-delay: 0.3s;
+        }
+        
+        .text-animate-delay-4 {
+            animation-delay: 0.4s;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: 60px !important;
+            }
+            
+            .timeline-dot {
+                left: 30px;
+            }
+            
+            .timeline-date {
+                position: relative;
+                width: 100%;
+                top: 0;
+                left: 0 !important;
+                right: 0 !important;
+                text-align: left !important;
+                padding-left: 60px !important;
+                margin-bottom: 10px;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero .tagline {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding: 120px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .tagline {
+                font-size: 1.3rem;
+            }
+            
+            .section {
+                padding: 70px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .microsoft-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+                margin: 0 10px 10px;
+            }
+            
+            .about-card {
+                padding: 30px;
+            }
+            
+            .about-headline {
+                font-size: 1.5rem;
+                line-height: 1.3;
+            }
+            
+            .experience-card {
+                padding: 30px;
+            }
+            
+            .achievement-card {
+                padding: 30px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 100px 0 60px;
+            }
+            
+            .section {
+                padding: 50px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero .tagline {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+                margin-bottom: 40px;
+            }
+            
+            .section-title::after {
+                width: 60px;
+                bottom: -10px;
+            }
+            
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+            
+            .nav-link {
+                font-size: 0.8rem;
+                margin: 0 5px;
+            }
+            
+            .hero-buttons .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .microsoft-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+                margin: 0 8px 8px;
+            }
+            
+            .about-card {
+                padding: 20px;
+            }
+            
+            .about-headline {
+                font-size: 1.3rem;
+                line-height: 1.2;
+            }
+            
+            .experience-card {
+                padding: 20px;
+            }
+            
+            .achievement-card {
+                padding: 20px;
+            }
+            
+            .cv-download-btn {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* Floating Animation */
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+        
+        /* Pulse Animation */
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Pattern -->
+    <div class="bg-pattern"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-chart-line me-2"></i>AA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#education">Education</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#experience">Experience</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#achievements">Achievements</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1 class="glow-text">Abdullah Ahmed</h1>
+                        <p class="tagline">
+                            <span class="text-animate">BBA (Hons) in</span>
+                            <span class="text-animate text-animate-delay-1">Accounting and</span>
+                            <span class="text-animate text-animate-delay-2">Finance |</span>
+                            <span class="text-animate text-animate-delay-3">Future Financial</span>
+                            <span class="text-animate text-animate-delay-4">Leader</span>
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="#experience" class="btn btn-light">View Experience</a>
+                            <a href="#contact" class="btn btn-outline-light">Contact Me</a>
+                        </div>
+                        <div class="microsoft-icons">
+                            <div class="microsoft-icon excel-icon float-animation" data-bs-toggle="tooltip" title="Microsoft Excel">
+                                <i class="fas fa-file-excel"></i>
+                            </div>
+                            <div class="microsoft-icon word-icon float-animation" data-bs-toggle="tooltip" title="Microsoft Word">
+                                <i class="fas fa-file-word"></i>
+                            </div>
+                            <div class="microsoft-icon powerpoint-icon float-animation" data-bs-toggle="tooltip" title="Microsoft PowerPoint">
+                                <i class="fas fa-file-powerpoint"></i>
+                            </div>
+                            <div class="microsoft-icon powerbi-icon float-animation" data-bs-toggle="tooltip" title="Microsoft Power BI">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image text-center" data-aos="fade-left">
+                        <div class="profile-frame">
+                            <img src="/profile-picture.jpg" alt="Abdullah Ahmed" class="img-fluid profile-img">
+                            <div class="frame-border"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title text-center" data-aos="fade-up">About Me</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="about-card" data-aos="fade-up" data-aos-delay="100">
+                        <h3 class="about-headline">
+                            <span>Driven finance professional</span> with a passion for <span>numbers</span> and <span>strategic problem-solving</span>
+                        </h3>
+                        <p class="text-center">BBA (Hons) in Accounting and Finance student at The Hong Kong Polytechnic University with a <span class="highlight-text">CGPA of 3.60</span>. Experienced in compliance, audit, consulting, and finance across multiple industries.</p>
+                        <p class="text-center">Expert in <span class="highlight-text">Microsoft Office Suite</span>, particularly Excel, with a proven track record of optimizing processes and delivering exceptional results.</p>
+                        
+                        <div class="text-center">
+                            <a href="AbdullahAhmed_CV.pdf" class="cv-download-btn" download>Download CV <i class="fas fa-download"></i></a>
+                        </div>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-phone-alt me-3 text-primary"></i>
+                                    <span>+852-67990962</span>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-envelope me-3 text-primary"></i>
+                                    <span>abdullah.ahmed@connect.polyu.hk</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-map-marker-alt me-3 text-primary"></i>
+                                    <span>Hong Kong</span>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <i class="fab fa-linkedin me-3 text-primary"></i>
+                                    <a href="https://www.linkedin.com/in/abd31/" target="_blank" class="text-decoration-none">LinkedIn Profile</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Education Section -->
+    <section id="education" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title text-center" data-aos="fade-up">Education</h2>
+            <div class="timeline">
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2024 - 2026</div>
+                    <div class="timeline-content">
+                        <h4>Vice President Operations</h4>
+                        <h5>PolyU Advanced Case Competition Club</h5>
+                        <p>Leading all operations and managing a <span class="highlight-text">HKD 120K+ budget</span>, coaching case teams to top-tier finishes.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">Sept 2024 - Dec 2024</div>
+                    <div class="timeline-content">
+                        <h4>Semester Exchange - Finance</h4>
+                        <h5>University of Strathclyde</h5>
+                        <p>Expanding global financial perspectives through international academic experience.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2022 - 2026</div>
+                    <div class="timeline-content">
+                        <h4>BBA (Hons) in Accounting and Finance</h4>
+                        <h5>The Hong Kong Polytechnic University</h5>
+                        <p><span class="highlight-text">CGPA: 3.60</span> | Expected Graduation: May 2026</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">Aug 2020 - May 2022</div>
+                    <div class="timeline-content">
+                        <h4>Cambridge A levels</h4>
+                        <h5>BCP – Frontier Campus</h5>
+                        <p>Business Studies, Economics, Accounting, Mathematics | <span class="highlight-text">Grades: A*A*AB</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Experience Section -->
+    <section id="experience" class="section">
+        <div class="container">
+            <h2 class="section-title text-center" data-aos="fade-up">Professional Experience</h2>
+            
+            <div class="row">
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="experience-card">
+                        <div class="experience-header">
+                            <div>
+                                <h3 class="experience-title">Compliance Intern</h3>
+                                <p class="experience-company">CITIC CLSA, Hong Kong</p>
+                            </div>
+                            <span class="experience-date">Jun 2025 – Aug 2025</span>
+                        </div>
+                        <div class="experience-achievements">
+                            <div class="achievement-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="achievement-text">
+                                    <span class="achievement-highlight">AML/KYC Due Diligence</span>
+                                    Conducted due diligence and AML/KYC checks on high-net-worth individual and institutional clients, ensuring adherence to SFC and global regulatory standards
+                                </div>
+                            </div>
+                            <div class="achievement-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="achievement-text">
+                                    <span class="achievement-highlight">Compliance Coordination</span>
+                                    Prepared internal compliance newsletters, memos and participated in cross-border compliance coordination
+                                </div>
+                            </div>
+                            <div class="achievement-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="achievement-text">
+                                    <span class="achievement-highlight">Financial Products Exposure</span>
+                                    Gained exposure to structured products, equities, and derivatives
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="experience-card">
+                        <div class="experience-header">
+                            <div>
+                                <h3 class="experience-title">Audit Intern</h3>
+                                <p class="experience-company">PKF, Hong Kong</p>
+                            </div>
+                            <span class="experience-date">Jun 2024 – Aug 2024</span>
+                        </div>
+                        <div class="experience-achievements">
+                            <div class="achievement-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="achievement-text">
+                                    <span class="achievement-highlight">Full Audit Responsibilities</span>
+                                    Handled full set of audit duties for companies generating over $10M revenue, assisted with audit duties for companies generating over $150M revenue
+                                </div>
+                            </div>
+                            <div class="achievement-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="achievement-text">
+                                    <span class="achievement-highlight">Process Optimization</span>
+                                    Contributed to a <span class="highlight-text">20% decrease</span> in audit completion time through efficient organization and analysis
+                                </div>
+                            </div>
+                            <div class="achievement-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="achievement-text">
+                                    <span class="achievement-highlight">Advanced Financial Analysis</span>
+                                    Utilized advanced Excel and Caseware functions to identify discrepancies and irregularities within financial records
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="experience-card">
+                        <div class="experience-header">
+                            <div>
+                                <h3 class="experience-title">Internal Consultant</h3>
+                                <p class="experience-company">FlexiWork Ltd., Hong Kong</p>
+                            </div>
+                            <span class="experience-date">Sep 2023 - May 2024</span>
+                        </div>
+                        <div class="experience-achievements">
+                            <div class="achievement-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="achievement-text">
+                                    <span class="achievement-highlight">Strategic Innovation</span>
+                                    Formulated innovative strategies resulting in a <span class="highlight-text">40% decrease</span> in time-to-market for new clients
+                                </div>
+                            </div>
+                            <div class="achievement-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="achievement-text">
+                                    <span class="achievement-highlight">Client Satisfaction</span>
+                                    Achieved <span class="highlight-text">90% satisfaction rate</span> among clients through customized action plans
+                                </div>
+                            </div>
+                            <div class="achievement-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="achievement-text">
+                                    <span class="achievement-highlight">Cost Reduction</span>
+                                    Advised on operational solutions achieving a <span class="highlight-text">10% reduction</span> in operating costs
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="experience-card">
+                        <div class="experience-header">
+                            <div>
+                                <h3 class="experience-title">Finance Trainee</h3>
+                                <p class="experience-company">Four Points and Sheraton by Marriott, Hong Kong</p>
+                            </div>
+                            <span class="experience-date">Jun 2023 - Aug 2023</span>
+                        </div>
+                        <div class="experience-achievements">
+                            <div class="achievement-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="achievement-text">
+                                    <span class="achievement-highlight">Full Accounting Duties</span>
+                                    Handled full set of accounting duties including financial documents, bank statements, and P&L statements
+                                </div>
+                            </div>
+                            <div class="achievement-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="achievement-text">
+                                    <span class="achievement-highlight">Record Management</span>
+                                    Maintained <span class="highlight-text">100% accuracy rate</span> in financial record management
+                                </div>
+                            </div>
+                            <div class="achievement-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="achievement-text">
+                                    <span class="achievement-highlight">Cross-functional Collaboration</span>
+                                    Collaborated with cross-functional teams to implement internal audit processes
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skills Section -->
+    <section id="skills" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title text-center" data-aos="fade-up">Skills & Expertise</h2>
+            
+            <div class="row">
+                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+                    <div class="skills-container">
+                        <h3 class="mb-4">Technical Skills</h3>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Microsoft Excel</span>
+                                <span class="skill-percentage">95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="95%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Financial Analysis</span>
+                                <span class="skill-percentage">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="90%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Audit & Compliance</span>
+                                <span class="skill-percentage">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Oracle & Caseware</span>
+                                <span class="skill-percentage">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="80%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Gen AI Prompt Engineering</span>
+                                <span class="skill-percentage">75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                    <div class="skills-container">
+                        <h3 class="mb-4">Microsoft Office Suite</h3>
+                        
+                        <div class="row">
+                            <div class="col-6 mb-4">
+                                <div class="text-center">
+                                    <div class="skill-icon excel-icon">
+                                        <i class="fas fa-file-excel"></i>
+                                    </div>
+                                    <h5>Excel</h5>
+                                    <p>Advanced functions, macros, data analysis</p>
+                                </div>
+                            </div>
+                            
+                            <div class="col-6 mb-4">
+                                <div class="text-center">
+                                    <div class="skill-icon word-icon">
+                                        <i class="fas fa-file-word"></i>
+                                    </div>
+                                    <h5>Word</h5>
+                                    <p>Document formatting, templates</p>
+                                </div>
+                            </div>
+                            
+                            <div class="col-6 mb-4">
+                                <div class="text-center">
+                                    <div class="skill-icon powerpoint-icon">
+                                        <i class="fas fa-file-powerpoint"></i>
+                                    </div>
+                                    <h5>PowerPoint</h5>
+                                    <p>Presentations, data visualization</p>
+                                </div>
+                            </div>
+                            
+                            <div class="col-6 mb-4">
+                                <div class="text-center">
+                                    <div class="skill-icon" style="background-color: var(--powerbi-color);">
+                                        <i class="fas fa-chart-pie"></i>
+                                    </div>
+                                    <h5>Power BI</h5>
+                                    <p>Data visualization, analytics</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Achievements Section -->
+    <section id="achievements" class="section">
+        <div class="container">
+            <h2 class="section-title text-center" data-aos="fade-up">Key Achievements</h2>
+            
+            <div class="row">
+                <div class="col-md-6 mb-4" data-aos="flip-left" data-aos-delay="100">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h3 class="achievement-title">NASA Robotics Gold Medalist</h3>
+                        <p class="achievement-description">Led a team of 5 national champions to first place at NASA robotics competition held at JFK Space Center, Florida</p>
+                        <p class="achievement-highlight">Leadership & Problem-Solving</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4" data-aos="flip-left" data-aos-delay="200">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="achievement-title">ICBC Digital Strategy Finalist</h3>
+                        <p class="achievement-description">Developed a comprehensive digital expansion strategy for a marijuana company, placing top 5 out of 35 universities</p>
+                        <p class="achievement-highlight">30% Revenue Growth Projection</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4" data-aos="flip-left" data-aos-delay="300">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <h3 class="achievement-title">Process Optimization</h3>
+                        <p class="achievement-description">Streamlined client onboarding processes at FlexiWork Ltd., resulting in a 40% decrease in time-to-market for new clients</p>
+                        <p class="achievement-highlight">90% Client Satisfaction Rate</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4" data-aos="flip-left" data-aos-delay="400">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <h3 class="achievement-title">Cost Reduction</h3>
+                        <p class="achievement-description">Advised CEO on operational solutions at FlexiWork Ltd., achieving a 10% reduction in operating costs</p>
+                        <p class="achievement-highlight">Strategic Financial Acumen</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="section contact">
+        <div class="container">
+            <h2 class="section-title text-center text-white" data-aos="fade-up">Get In Touch</h2>
+            
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="contact-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <i class="fas fa-phone-alt"></i>
+                                <span>+852-67990962</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>abdullah.ahmed@connect.polyu.hk</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Hong Kong</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fab fa-linkedin"></i>
+                                <a href="https://www.linkedin.com/in/abd31/" target="_blank" class="text-white text-decoration-none">LinkedIn Profile</a>
+                            </div>
+                        </div>
+                        
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <input type="text" class="form-control" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <input type="email" class="form-control" placeholder="Your Email" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <input type="text" class="form-control" placeholder="Subject" required>
+                            </div>
+                            <div class="mb-3">
+                                <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary">Send Message</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="mb-0">&copy; 2025 Abdullah Ahmed. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+        
+        // Initialize Tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        });
+        
+        // Skill bars animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const skillBars = document.querySelectorAll('.skill-progress');
+            
+            const observerOptions = {
+                threshold: 0.5,
+                rootMargin: '0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const width = entry.target.getAttribute('data-width');
+                        entry.target.style.width = width;
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            skillBars.forEach(bar => {
+                observer.observe(bar);
+            });
+        });
+        
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+        
+        // Text animation for hero tagline
+        const textElements = document.querySelectorAll('.text-animate');
+        textElements.forEach(element => {
+            element.style.opacity = '0';
+            element.style.animation = 'fadeInUp 0.8s forwards';
+        });
+    </script>
+</body>
+</html>
